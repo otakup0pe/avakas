@@ -19,11 +19,11 @@ jobs:
       matrix:
         python-version: ["3.10", "3.12"]
     steps:
-      - uses: "actions/checkout@11d5960a326750d5838078e36cf38b85af677262"  # v4.4.0
+      - uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"  # v7.0.1
         with:
           fetch-depth: 0
       - name: "Set up Python ${{ matrix.python-version }}"
-        uses: "actions/setup-python@v5"
+        uses: "actions/setup-python@v7"
         with:
           python-version: "${{ matrix.python-version }}"
       - name: "Config git"
@@ -35,7 +35,7 @@ jobs:
         run: "make package"
       - name: "Build container"
         if: matrix.python-version == '3.12'
-        uses: "docker/build-push-action@v6"
+        uses: "docker/build-push-action@v7"
         with:
           context: "."
           push: false
@@ -44,11 +44,11 @@ jobs:
   containers:
     runs-on: "ubuntu-latest"
     steps:
-      - uses: "actions/checkout@11d5960a326750d5838078e36cf38b85af677262"  # v4.4.0
+      - uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"  # v7.0.1
         with:
           fetch-depth: 0
       - name: "Set up Python"
-        uses: "actions/setup-python@v5"
+        uses: "actions/setup-python@v7"
         with:
           python-version: "3.12"
       - name: "Run container test matrix"
@@ -57,7 +57,7 @@ jobs:
   secrets:
     runs-on: "ubuntu-latest"
     steps:
-      - uses: "actions/checkout@11d5960a326750d5838078e36cf38b85af677262"  # v4.4.0
+      - uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"  # v7.0.1
         with:
           fetch-depth: 0
       - name: "Scan full history with Gitleaks"
@@ -75,11 +75,11 @@ jobs:
       contents: write
     needs: ["test", "containers", "secrets"]
     steps:
-      - uses: "actions/checkout@11d5960a326750d5838078e36cf38b85af677262"  # v4.4.0
+      - uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"  # v7.0.1
         with:
           fetch-depth: 0
       - name: "Set up Python"
-        uses: "actions/setup-python@v5"
+        uses: "actions/setup-python@v7"
         with:
           python-version: "3.12"
       - name: "Install Avakas from this checkout"
